@@ -12,8 +12,8 @@ WORKDIR /app
 ARG BROWSERS="chromium firefox webkit"
 
 COPY requirements.txt .
-RUN pip install -r requirements.txt \
- && playwright install --with-deps ${BROWSERS}
+RUN python3 -m pip install --no-cache-dir -r requirements.txt && \
+    python3 -m playwright install --with-deps ${BROWSERS}
 
 COPY . .
 
