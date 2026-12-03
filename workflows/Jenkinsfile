@@ -4,7 +4,7 @@
 pipeline {
   agent any
   options { timeout(time: 45, unit: 'MINUTES'); timestamps() }
-  triggers { cron('H 5 * * 1-5') }            // weekdays around 05:00
+  triggers { cron('H 5 * * 1') }              // Mondays around 05:00
   parameters {
     string(name: 'BASE_URL', defaultValue: 'http://host.docker.internal:3000', description: 'Grafana URL reachable from Docker')
     string(name: 'PYTEST_ARGS', defaultValue: '-m "not mobile and not ai"', description: 'pytest arguments')

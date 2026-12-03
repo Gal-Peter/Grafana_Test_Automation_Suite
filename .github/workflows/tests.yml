@@ -2,7 +2,7 @@ name: grafana-tests
 
 on:
   schedule:
-    - cron: "0 5 * * 1-5"        # every weekday at 05:00 UTC
+    - cron: "0 5 * * 1"          # every Monday at 05:00 UTC
   workflow_dispatch:             # manual run from the Actions tab
     inputs:
       pytest_args:
