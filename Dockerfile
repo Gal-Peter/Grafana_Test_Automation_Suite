@@ -11,6 +11,11 @@ WORKDIR /app
 # Which browsers to bake in. Default = all three; use --build-arg BROWSERS=chromium for a smaller image.
 ARG BROWSERS="chromium firefox webkit"
 
+# Playwright's bundled Node needs libatomic.so.1, which the slim image does not include (exit code 127 without it).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libatomic1 \
+ && rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt .
 RUN python3 -m pip install --no-cache-dir -r requirements.txt && \
     python3 -m playwright install --with-deps ${BROWSERS}
